@@ -1,9 +1,31 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { General, Player, GameState, Card } from '@/types'
 import { generals } from '@/data/generals'
 import { deck, drawCards } from '@/data/cards'
 import { v4 as uuidv4 } from 'uuid'
+
+const STORAGE_KEY = 'sanguosha-custom-generals'
+
+const loadCustomGenerals = (): General[] => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored) {
+      return JSON.parse(stored)
+    }
+  } catch (e) {
+    console.error('Failed to load custom generals:', e)
+  }
+  return []
+}
+
+const saveCustomGenerals = (generals: General[]) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(generals))
+  } catch (e) {
+    console.error('Failed to save custom generals:', e)
+  }
+}
 
 export const useGameStore = defineStore('game', () => {
   const gameState = ref<GameState>({
@@ -19,7 +41,11 @@ export const useGameStore = defineStore('game', () => {
   })
 
   const selectedGeneral = ref<General | null>(null)
-  const customGenerals = ref<General[]>([])
+  const customGenerals = ref<General[]>(loadCustomGenerals())
+
+  watch(customGenerals, (newValue) => {
+    saveCustomGenerals(newValue)
+  }, { deep: true })
 
   const currentPlayer = computed(() => {
     return gameState.value.players.find(p => p.id === gameState.value.currentPlayerId) || null
@@ -288,7 +314,6 @@ export const useGameStore = defineStore('game', () => {
   const addCustomGeneral = (general: General) => {
     customGenerals.value.push({
       ...general,
-      id: uuidv4(),
       isCustom: true
     })
   }

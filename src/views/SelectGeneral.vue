@@ -7,38 +7,38 @@
 
     <div class="filter-section">
       <div class="filter-tabs">
-        <el-tabs v-model="activeTab" @tab-change="handleTabChange">
-          <el-tab-pane label="全部武将" value="all">
+        <el-tabs v-model="activeTab">
+          <el-tab-pane name="all">
             <template #label>
               <span>全部武将</span>
               <el-tag type="info" size="small">{{ allGenerals.length }}</el-tag>
             </template>
           </el-tab-pane>
-          <el-tab-pane label="蜀国" value="蜀">
+          <el-tab-pane name="蜀">
             <template #label>
               <span>蜀国</span>
               <el-tag type="danger" size="small">{{ getGeneralCountByFaction('蜀') }}</el-tag>
             </template>
           </el-tab-pane>
-          <el-tab-pane label="魏国" value="魏">
+          <el-tab-pane name="魏">
             <template #label>
               <span>魏国</span>
               <el-tag type="primary" size="small">{{ getGeneralCountByFaction('魏') }}</el-tag>
             </template>
           </el-tab-pane>
-          <el-tab-pane label="吴国" value="吴">
+          <el-tab-pane name="吴">
             <template #label>
               <span>吴国</span>
               <el-tag type="success" size="small">{{ getGeneralCountByFaction('吴') }}</el-tag>
             </template>
           </el-tab-pane>
-          <el-tab-pane label="群雄" value="群">
+          <el-tab-pane name="群">
             <template #label>
               <span>群雄</span>
               <el-tag type="warning" size="small">{{ getGeneralCountByFaction('群') }}</el-tag>
             </template>
           </el-tab-pane>
-          <el-tab-pane v-if="customGenerals.length > 0" label="自制武将" value="custom">
+          <el-tab-pane v-if="customGenerals.length > 0" name="custom">
             <template #label>
               <span>自制武将</span>
               <el-tag type="warning" size="small">{{ customGenerals.length }}</el-tag>

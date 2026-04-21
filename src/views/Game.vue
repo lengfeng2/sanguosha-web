@@ -297,7 +297,9 @@ const currentPhase = computed(() => {
 })
 
 const canPlayCard = computed(() => {
-  return isPlayerTurn.value && selectedCard.value !== null
+  return isPlayerTurn.value && 
+         selectedCard.value !== null && 
+         gameState.value.turnPhase === '出牌'
 })
 
 const gameResult = computed(() => {
